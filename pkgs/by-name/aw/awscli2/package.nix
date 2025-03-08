@@ -66,6 +66,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-W4xFaXqU0OYPHeKSFOFqz5+X/BJwaakNJ2psZn9UWtw=";
   };
 
+  patches = [
+    ./xdg-basedir.patch
+  ];
+
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail 'flit_core>=3.7.1,<3.12.1' 'flit_core>=3.7.1' \
