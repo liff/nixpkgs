@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     protobuf
   ]
   ++ lib.optionals enableTests [
-    jre
+    (jre.override { xdg = false; })
   ];
 
   buildInputs = [
