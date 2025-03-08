@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
   ]
   ++ lib.optionals enableJri [
-    jdk_headless
+    (jdk_headless.override { xdg = false; })
   ];
 
   buildInputs = [
