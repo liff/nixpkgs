@@ -1,0 +1,23 @@
+diff --git a/public.sdk/source/vst/hosting/module_linux.cpp b/public.sdk/source/vst/hosting/module_linux.cpp
+index 096b0c8..bc88f4d 100644
+--- a/public.sdk/source/vst/hosting/module_linux.cpp
++++ b/public.sdk/source/vst/hosting/module_linux.cpp
+@@ -264,7 +264,7 @@ Module::PathList Module::getModulePaths ()
+ {
+ 	/* VST3 component locations on linux :
+ 	 * User privately installed	: $HOME/.vst3/
+-	 * Distribution installed	: /usr/lib64/vst3/, /usr/lib/vst3/
++	 * Distribution installed	: /run/current-system/sw/lib/vst3, /usr/lib64/vst3/, /usr/lib/vst3/
+ 	 * Locally installed		: /usr/local/lib64/vst3/, /usr/local/lib/vst3/
+ 	 * Application				: /$APPFOLDER/vst3/
+ 	 */
+@@ -280,8 +280,8 @@ Module::PathList Module::getModulePaths ()
+ 	}
+ 
+ 	// system level
+-	const auto systemPaths = {"/usr/lib64/vst3/", "/usr/lib/vst3/", "/usr/local/lib64/vst3/",
+-	                          "/usr/local/lib/vst3/"};
++	const auto systemPaths = {"/run/current-system/sw/lib/vst3/", "/usr/lib64/vst3/", "/usr/lib/vst3/",
++	                          "/usr/local/lib64/vst3/", "/usr/local/lib/vst3/"};
+ 	for (auto path : systemPaths)
+ 		findModules (path, list);
