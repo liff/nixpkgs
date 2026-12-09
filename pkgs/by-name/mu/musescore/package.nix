@@ -35,6 +35,25 @@
   nixosTests,
 }:
 
+let
+  vst3sdk = fetchFromGitHub {
+    owner = "steinbergmedia";
+    repo = "vst3sdk";
+    rev = "v3.8.1_build_84";
+    fetchSubmodules = true;
+    hash = "sha256-MIXxMAGccdMH5yLDJidSCvH07o6tBdoQIpRR8ImVels=";
+    name = "vst3sdk";
+    # The `doc` submodule is ~130 MB of PDFs we never reference. The
+    # `vstgui4` submodule isn't touched by clap-wrapper's VST3 glue either,
+    # but it — like the `tutorials` submodule that appeared in 3.8.0 — is
+    # small, and removing more would diverge further from upstream
+    # Steinberg, so leave both in.
+    postFetch = ''
+      patch -p1 -d $out < ${./nix.diff}
+      rm -rf $out/doc
+    '';
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "musescore";
   version = "4.7.7";
@@ -71,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
     # Upstream defaults this to OFF outside their CI builds
     (lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" stdenv.hostPlatform.isLinux)
+    (lib.cmakeBool "MUSE_MODULE_VST" true)
+    (lib.cmakeFeature "MUSE_MODULE_VST_VST3_SDK_PATH" (toString vst3sdk))
   ]
   # Use our versions of system libraries, see:
   # https://github.com/musescore/MuseScore/issues/11572
