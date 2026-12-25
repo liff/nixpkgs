@@ -1,6 +1,6 @@
 {
   lib,
-  clangStdenv,
+  clang19Stdenv,
   fetchpatch,
   fetchzip,
   aspell,
@@ -27,7 +27,7 @@
   wrapGNUstepAppsHook,
 }:
 
-clangStdenv.mkDerivation (finalAttrs: {
+clang19Stdenv.mkDerivation (finalAttrs: {
   pname = "gnustep-base";
   version = "1.29.0";
 
