@@ -17,8 +17,8 @@ let
 
   hash =
     {
-      "x86_64-linux" = "sha256-TzJu1YaT1n7FUqX572ykGwkR2DYJxUgkHucKdgOurMU=]";
-      "aarch64-linux" = "sha256-noXfn0iWYirdMIqamJeyYWXqRS8r+EB0FbpHx1dhPw4=";
+      "x86_64-linux" = "sha256-guxU25FMbwbhmk5fytOObIHftkaoUZ94SJdScMEFmpw=";
+      "aarch64-linux" = "sha256-MFhxnkx5yT7i8sjGT6LbOlWWj1nlTTZjVrgZLn2P9c4=";
     }
     .${system};
 
@@ -26,7 +26,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "kotlin-lsp";
-  version = "271.3588.0";
+  version = "271.6135.0";
   __structuredAttrs = true;
   strictDeps = true;
 
