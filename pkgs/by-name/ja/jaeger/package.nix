@@ -22,18 +22,18 @@ buildGo127Module (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "jaeger";
-  version = "2.22.0";
+  version = "2.23.0";
 
   # jaeger-ui lives under jaeger-ui/ as a git submodule.
   src = fetchFromGitHub {
     owner = "jaegertracing";
     repo = "jaeger";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-syirneDnahwKo+uGC9CHt30S1wpby4tN5TIj0Sr+T2E=";
+    hash = "sha256-DgEw/zEJJlaztnliWnIMuoV8vmG6ppMsTJgddppcU/Y=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-7cLRgjEl4Bs58h2DxI4cs2U2PWxvjBDpQWtmiAFQV6M=";
+  vendorHash = "sha256-ULGYMY89ubigutN3gd7E9fTmrsgHmbaPXpk47y1vTSE=";
 
   # Lifted to the top level so nix-update can update the hash via passthru.
   # v2 fetcher required for lockfileVersion 3 + npm 11.
@@ -41,7 +41,7 @@ buildGo127Module (finalAttrs: {
     inherit pnpm;
     pname = "jaeger-ui";
     src = "${finalAttrs.src}/jaeger-ui";
-    hash = "sha256-3ThYy1Wj8UYT2AgF2ME45kN+q+uWDOqgpkjVcxKk3hs=";
+    hash = "sha256-MRhRaYyfOezvFwMTa7YTMDGL8M6kpywCEN/7caXoOlM=";
     fetcherVersion = 4;
   };
 
