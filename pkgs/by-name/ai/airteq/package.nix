@@ -12,14 +12,22 @@
   makeDesktopItem,
 }:
 
+let
+  archDir =
+    {
+      "x86_64-linux" = "x86-64bit";
+      "aarch64-linux" = "arm-64bit";
+    }
+    .${stdenv.hostPlatform.system};
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "airteq";
-  version = "1.0.2";
+  version = "1.1.0";
 
   src = requireFile {
     name = "airteq_setup_v${lib.strings.replaceString "." "" finalAttrs.version}.tar.xz";
     url = "https://www.modartt.com/user_area?tab=downloads";
-    hash = "sha256-9XAMNRfrjj5N95YzZWGYpNvOEjsZSQyzlNPdXJ1HsGY=";
+    hash = "sha256-6SQj6YXgzcKL0Q5lFz9QLVd5JcwaEf1paXGbE3ILqzE=";
   };
 
   strictDeps = true;
@@ -44,9 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir --parents $out/bin $out/lib/{lv2,vst3} $out/share/doc
 
-    mv x86-64bit/*.lv2 $out/lib/lv2
-    mv x86-64bit/*.vst3 $out/lib/vst3
-    mv x86-64bit/Airteq $out/bin/
+    mv ${archDir}/*.lv2 $out/lib/lv2
+    mv ${archDir}/*.vst3 $out/lib/vst3
+    mv ${archDir}/Airteq $out/bin/
 
     mv Documentation $out/share/doc/airteq
     mv Licence.rtf README_LINUX.txt $out/share/doc/airteq/
